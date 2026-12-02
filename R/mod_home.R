@@ -133,7 +133,7 @@ br(),
             development work led by Lindsay Jorgenson during her tenure at ASTHO.
             Additional contributions were provided by John Coene and
             Pierre Saoter from the Y Company and Elizabeth Woods from ASTHO. This
-            dashboard is updated and maintainted by Kellie Perkins from NACCHO.
+            dashboard is updated and maintained by Kellie Perkins from NACCHO.
             To see more, visit ",
 
             tags$a(href="https://github.com/NACCHO-profile/nacchoProfile.git",
