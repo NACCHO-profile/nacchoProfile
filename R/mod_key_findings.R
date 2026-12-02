@@ -93,6 +93,19 @@ mod_key_findings_ui <- function(id){
                 )
               ),
               interval = 60000L
+            ),
+            bsutils::carouselItem(
+              bslib::card(
+                height = "80vh",
+                class = "key-findings-cards",
+                bslib::card_header(
+                  fill = FALSE
+                ),
+                bslib::card_body(
+                  highcharter::highchartOutput(ns("finding_five"))
+                )
+              ),
+              interval = 60000L
             )
           ),
 
@@ -158,9 +171,178 @@ mod_key_findings_server <- function(id){
       }
     )
 
-    # Finding One - Changes in Programs and Services ----------------------
-
+    # finding one - workforce
     output$finding_one <- highcharter::renderHighchart({
+
+      data <- data.frame(
+        year = rep(c("2019", "2022", "2025"), 4),
+
+        value = c(
+          82.23, 77.77, 85.83,
+          11.22, 8.29, 7.52,
+          5.10, 12.07, 5.08,
+          1.45, 1.87, 1.57
+        ),
+
+        job_type = rep(
+          c("Full-time", "Part-time", "Contractual", "Seasonal"),
+          each = 3
+        )
+      )
+
+      # Calculate percentage-point change from previous survey year
+      data <- data %>%
+        dplyr::group_by(job_type) %>%
+        dplyr::arrange(year, .by_group = TRUE) %>%
+        dplyr::mutate(
+          previous_year = dplyr::lag(year),
+          pp_change = round(value - dplyr::lag(value), digits = 0),
+          pp_change = dplyr::case_when(
+            is.na(pp_change) ~ "N/A",
+            pp_change > 0 ~ paste0("+", pp_change, " pp"),
+            TRUE ~ paste0(pp_change, " pp")
+          )
+        ) %>%
+        dplyr::ungroup()
+
+      data$job_type <- factor(
+        data$job_type,
+        levels = c(
+          "Seasonal",
+          "Contractual",
+          "Part-time",
+          "Full-time"
+        )
+      )
+
+      naccho.viz::create_stacked_bar(
+        data = data,
+        my_colors = c(
+          naccho.viz::pink,
+          naccho.viz::terracotta,
+          naccho.viz::green,
+          naccho.viz::navy
+        ),
+        x_variable = "year",
+        y_variable = "value",
+        title_text = paste0(
+          "Full-time employees accounted for a larger share ",
+          "of the local health department workforce in 2025 ",
+          "than in 2019."
+        ),
+        subtitle_text = paste0(
+          "The share of ",
+          "<span style='color:", naccho.viz::terracotta,
+          ";font-weight:bold;'>contractual</span> employees ",
+          "increased from 5% in 2019 to 12% in 2022 ",
+          "before returning to 5% in 2025. Meanwhile, ",
+          "the share of ",
+          "<span style='color:", naccho.viz::navy,
+          ";font-weight:bold;'>full-time</span> employees ",
+          "increased from 78% in 2022 to 86% in 2025."
+        ),
+        x_group = "job_type",
+        y_label = "Percentage of employees",
+        y_max = 100,
+        legend_enable = TRUE,
+        legend_title = "",
+        tooltip = paste0(
+          "{point.job_type} employees: ",
+          "<b>{point.value:.0f}%</b><br>",
+          "Change from previous survey year: ",
+          "<b>{point.pp_change}</b><br>"
+        ),
+        allow_export = FALSE,
+        select_theme = naccho.viz::basic
+      ) %>%
+        highcharter::hc_yAxis(
+          min = 0,
+          max = 108,
+          tickPositions = c(0, 25, 50, 75, 100),
+          endOnTick = FALSE,
+          labels = list(format = "{value}%")
+        ) %>%
+        highcharter::hc_plotOptions(
+          column = list(
+            dataLabels = list(
+              enabled = TRUE,
+              inside = TRUE,
+              align = "center",
+              verticalAlign = "middle",
+              allowOverlap = TRUE,
+              formatter = htmlwidgets::JS(
+                "function() {
+                  if (this.series.name === 'Seasonal') {
+                    return null;
+                  }
+                  return Math.round(this.y) + '%';
+                }"
+              ),
+              style = list(
+                color = "#FFFFFF",
+                fontFamily = "Heebo",
+                fontWeight = "700",
+                fontSize = "14px",
+                textOutline = "none"
+              )
+            )
+          )
+        ) %>%
+        highcharter::hc_add_annotation(
+          labelOptions = list(
+            shape = "rect",
+            backgroundColor = "transparent",
+            borderWidth = 0,
+            padding = 0,
+            crop = FALSE,
+            overflow = "allow",
+            allowOverlap = TRUE,
+            style = list(
+              color = naccho.viz::pink,
+              fontFamily = "Heebo",
+              fontWeight = "700",
+              fontSize = "14px",
+              textOutline = "none"
+            )
+          ),
+          labels = lapply(0:2, function(i) {
+            list(
+              point = list(
+                x = i,
+                y = 100,
+                xAxis = 0,
+                yAxis = 0
+              ),
+              text = paste0(
+                round(
+                  data$value[
+                    data$job_type == "Seasonal" &
+                      data$year == c("2019", "2022", "2025")[i + 1]
+                  ]
+                ),
+                "%"
+              ),
+              align = "center",
+              verticalAlign = "bottom",
+              y = -5
+            )
+          })
+        ) %>%
+        (\(chart) {
+          chart$dependencies <- Filter(
+            function(dep) {
+              !grepl("accessibility", dep$name, ignore.case = TRUE)
+            },
+            chart$dependencies
+          )
+          chart
+        })()
+    })
+
+
+    # Finding Two - Changes in Programs and Services ----------------------
+
+    output$finding_two <- highcharter::renderHighchart({
 
       # Data from 2025 Profile
       data <- data.frame(
@@ -409,8 +591,8 @@ mod_key_findings_server <- function(id){
 
     })
 
-    # finding two - LBOH authority by rurality -------------------------------
-    output$finding_two <- highcharter::renderHighchart({
+    # finding three - LBOH authority by rurality -------------------------------
+    output$finding_three <- highcharter::renderHighchart({
 
       data <- data.frame(
         rurality = rep(c("Rural", "Urban"), each = 10),
@@ -552,8 +734,8 @@ mod_key_findings_server <- function(id){
 
 
 
-    # finding three - policymaking over time -------------------------------
-    output$finding_three <- highcharter::renderHighchart({
+    # finding four - policymaking over time -------------------------------
+    output$finding_four <- highcharter::renderHighchart({
 
       # Data
       data <- data.frame(
@@ -945,7 +1127,7 @@ mod_key_findings_server <- function(id){
 
 
     # informatics -------------------------------------------------------------
-    output$finding_four <- highcharter::renderHighchart({
+    output$finding_five <- highcharter::renderHighchart({
 
       data <- data.frame(
         year = c(2008, 2010, 2013, 2016, 2019, 2022, 2008, 2010, 2013, 2016, 2019, 2022),

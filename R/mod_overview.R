@@ -272,9 +272,9 @@ data <- state_lookup %>%
       colors <- c(
         "Local" = naccho.viz::teal,
         "State" = naccho.viz::navy,
-        "Shared" = naccho.viz::terracotta,
+        "Shared" = naccho.viz::pink,
         "Mixed" = naccho.viz::green,
-        "NA" = naccho.viz::grey
+        "NA" = "#F2F2F2"
       )
 
       # Numeric category values make Highcharter's categorical color axis

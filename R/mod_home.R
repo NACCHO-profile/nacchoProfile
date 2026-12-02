@@ -74,9 +74,7 @@ mod_home_ui <- function(id){
                 was excluded from the study because the state health agency
                 operates on behalf of local public health and has no sub-state
                 units. All local health departments in the study population
-                received the Core questionnaire. A random sample of local
-                health departments also received one of the two sets of
-                supplemental questions. NACCHO administered the survey from May
+                received the Core questionnaire. NACCHO administered the survey from May
                 through September 2025. Overall, 1,061 local health departments
                 responded, for a response rate of 43%. Survey weights are used to
                 generate nationally representative estimates. Note that some
@@ -134,8 +132,9 @@ br(),
             and Territorial Health Officials (ASTHO), building on the initial
             development work led by Lindsay Jorgenson during her tenure at ASTHO.
             Additional contributions were provided by John Coene and
-            Pierre Saoter from the Y Company, and Elizabeth Woods from ASTHO.
-            To see more visit ",
+            Pierre Saoter from the Y Company and Elizabeth Woods from ASTHO. This
+            dashboard is updated and maintainted by Kellie Perkins from NACCHO.
+            To see more, visit ",
 
             tags$a(href="https://github.com/NACCHO-profile/nacchoProfile.git",
                    "the nacchoProfile GitHub repository",
