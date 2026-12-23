@@ -17,7 +17,7 @@ pivot_data_group <- function(data) {
 }
 
 #' Helper to handle common pivoting logic when names from category
-#'
+
 #' This function pivots a dataset where the `category` column is used as the pivot point.
 #' It selects a subset of columns and pivots them wider using `category`. The function
 #' then renames `group` to `category` for consistency.
@@ -268,6 +268,100 @@ clean_class_data <- function(topic, classifications, filtering) {
 #Function to filter data for tables--------
 
 process_table_data <- function(topic, filtering, classifications = NULL) {
+
+  # LBOH Final Authorities
+  if (topic == "lboh_authority") {
+
+    prepare_lboh_authority <- function(selected_filter) {
+
+      lboh_authority %>%
+        dplyr::ungroup() %>%
+        dplyr::filter(filter == selected_filter) %>%
+        dplyr::group_by(authority, group) %>%
+        dplyr::mutate(
+          Responses = sum(Responses, na.rm = TRUE)
+        ) %>%
+        dplyr::ungroup() %>%
+        dplyr::filter(category == "Checked") %>%
+        dplyr::select(authority, group, y, Responses) %>%
+        dplyr::rename(category = authority) %>%
+        pivot_data_group()
+    }
+
+    # All LHDs
+    data_all <- prepare_lboh_authority("All LHDs")
+
+    if (filtering == "All LHDs") {
+      return(data_all)
+    }
+
+    # Filtered groups
+    data <- prepare_lboh_authority(filtering) %>%
+      add_all_ldh_count(data_all = data_all)
+
+    return(data)
+  }
+
+  # Expected Budget Cuts
+  if (topic == "c10q303") {
+
+    prepare_budget <- function(data) {
+
+      data %>%
+        dplyr::ungroup() %>%
+        dplyr::filter(
+          as.character(Answer) %in% c("1", "2", "3")
+        ) %>%
+        dplyr::mutate(
+          category = factor(
+            as.character(Answer),
+            levels = c("3", "1", "2"),
+            labels = c(
+              "Greater Than Current Year's Budget",
+              "Less Than Current Year's Budget",
+              "The Same As Current Year's Budget"
+            )
+          )
+        ) %>%
+        dplyr::group_by(group) %>%
+        dplyr::mutate(
+          y = if (sum(Percentage) > 0) {
+            Percentage / sum(Percentage) * 100
+          } else {
+            NA_real_
+          }
+        ) %>%
+        dplyr::ungroup() %>%
+        pivot_data_group() %>%
+        dplyr::mutate(
+          category = factor(
+            category,
+            levels = c(
+              "Greater Than Current Year's Budget",
+              "Less Than Current Year's Budget",
+              "The Same As Current Year's Budget"
+            )
+          )
+        ) %>%
+        dplyr::arrange(category)
+    }
+
+    # All LHDs
+    data_all <- return_survey_weighted_counts("c10q303") %>%
+      prepare_budget()
+
+    if (filtering == "All LHDs") {
+      return(data_all)
+    }
+
+    # Filtered groups
+    data <- return_survey_weighted_counts("c10q303", filtering) %>%
+      prepare_budget() %>%
+      add_all_ldh_count(data_all = data_all)
+
+    return(data)
+  }
+
   # Handle All LHDs cases
   if (filtering == "All LHDs") {
 
@@ -1460,11 +1554,27 @@ process_table_data <- function(topic, filtering, classifications = NULL) {
       )
   }
 
+  # Rename and reorder Budget Changes categories
+  if (topic == "budget_changes") {
+    data <- data %>%
+      dplyr::mutate(
+        category = factor(
+          as.character(category),
+          levels = c("Higher Than Last Year's Budget", "Less Than Previous Year's Budget", "The Same As Last Year's Budget"),
+          labels = c(
+            "Greater Than Previous Year's Budget",
+            "Less Than Previous Year's Budget",
+            "The Same As Previous Year's Budget"
+          )
+        )
+      ) %>%
+      dplyr::arrange(category)
+  }
+
   data <- data %>%
     dplyr::rename_with(standardize_column_names)
 
   return(data)
-
 }
 
 
@@ -1880,7 +1990,7 @@ table_n_count <- function(data, topic, col_name = NULL) {
     "Reduced/Expanded Services", "c3q15", "totexp_percap",
     "rev_percap", "rev_total", "comm_channels_1", "comm_channels_2",
     "comm_channels_3","tech_use",
-    "jobs_total", "field", "c12q260", "m9q240", "a", "b", "chachip",
+    "jobs_total", "field", "c12q260", "m9q240", "lboh_authority", "a", "b", "chachip",
     "medical", "dental", "behavioral", "chachip", "c7q149", "c7q147"
   )) {
     # Use `show_n` to calculate range or single value

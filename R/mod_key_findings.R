@@ -8,6 +8,71 @@
 #'
 #' @importFrom shiny NS tagList
 #'
+# Responsive formatting for Key Findings charts
+responsive_key_findings <- function(chart, label_width = NULL) {
+
+  chart %>%
+    highcharter::hc_chart(
+      reflow = TRUE
+    ) %>%
+    highcharter::hc_responsive(
+      rules = list(
+        list(
+          condition = list(maxWidth = 900),
+          chartOptions = list(
+            title = list(
+              style = list(fontSize = "18px")
+            ),
+            subtitle = list(
+              style = list(fontSize = "13px")
+            ),
+            legend = list(
+              itemStyle = list(fontSize = "11px")
+            )
+          )
+        ),
+        list(
+          condition = list(maxWidth = 600),
+          chartOptions = list(
+            title = list(
+              style = list(fontSize = "15px")
+            ),
+            subtitle = list(
+              style = list(fontSize = "11px")
+            ),
+            legend = list(
+              layout = "horizontal",
+              align = "center",
+              verticalAlign = "bottom",
+              itemStyle = list(fontSize = "10px")
+            ),
+            xAxis = list(
+              labels = list(
+                style = list(
+                  fontSize = "10px",
+                  width = label_width
+                )
+              )
+            ),
+            yAxis = list(
+              labels = list(
+                style = list(fontSize = "10px")
+              )
+            ),
+            plotOptions = list(
+              series = list(
+                dataLabels = list(
+                  allowOverlap = FALSE,
+                  style = list(fontSize = "10px")
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+}
+
 mod_key_findings_ui <- function(id){
   ns <- NS(id)
   tagList(
@@ -50,7 +115,11 @@ mod_key_findings_ui <- function(id){
                   fill = FALSE
                 ),
                 bslib::card_body(
-                  highcharter::highchartOutput(ns("finding_one"))
+                  highcharter::highchartOutput(
+                    ns("finding_one"),
+                    width = "100%",
+                    height = "100%"
+                  )
                 )
               ),
               interval = 60000L
@@ -63,7 +132,11 @@ mod_key_findings_ui <- function(id){
                   fill = FALSE
                 ),
                 bslib::card_body(
-                  highcharter::highchartOutput(ns("finding_two"))
+                  highcharter::highchartOutput(
+                    ns("finding_two"),
+                    width = "100%",
+                    height = "100%"
+                  )
                 )
               ),
               interval = 60000L
@@ -76,7 +149,11 @@ mod_key_findings_ui <- function(id){
                   fill = FALSE
                 ),
                 bslib::card_body(
-                  highcharter::highchartOutput(ns("finding_three"))
+                  highcharter::highchartOutput(
+                    ns("finding_three"),
+                    width = "100%",
+                    height = "100%"
+                  )
                 )
               ),
               interval = 60000L
@@ -89,7 +166,11 @@ mod_key_findings_ui <- function(id){
                   fill = FALSE
                 ),
                 bslib::card_body(
-                  highcharter::highchartOutput(ns("finding_four"))
+                  highcharter::highchartOutput(
+                    ns("finding_four"),
+                    width = "100%",
+                    height = "100%"
+                  )
                 )
               ),
               interval = 60000L
@@ -102,7 +183,11 @@ mod_key_findings_ui <- function(id){
                   fill = FALSE
                 ),
                 bslib::card_body(
-                  highcharter::highchartOutput(ns("finding_five"))
+                  highcharter::highchartOutput(
+                    ns("finding_five"),
+                    width = "100%",
+                    height = "100%"
+                  )
                 )
               ),
               interval = 60000L
@@ -336,7 +421,8 @@ mod_key_findings_server <- function(id){
             chart$dependencies
           )
           chart
-        })()
+        })() %>%
+        responsive_key_findings()
     })
 
 
@@ -545,9 +631,10 @@ mod_key_findings_server <- function(id){
         highcharter::hc_chart(
           type = "scatter",
           inverted = TRUE,
-          marginLeft = 280,
+          reflow = TRUE,
           marginBottom = 130
         ) %>%
+
 
         # Place percentage label above the legend
         highcharter::hc_caption(
@@ -587,7 +674,8 @@ mod_key_findings_server <- function(id){
 
         highcharter::hc_exporting(
           enabled = FALSE
-        )
+        ) %>%
+        responsive_key_findings(label_width = "110px")
 
     })
 
@@ -728,7 +816,8 @@ mod_key_findings_server <- function(id){
             chart$dependencies
           )
           chart
-        })()
+        })() %>%
+        responsive_key_findings()
 
     })
 
@@ -976,9 +1065,10 @@ mod_key_findings_server <- function(id){
           )
         ) %>%
 
-        # Reserve enough space for the multiline subtitle
+        # Allow chart spacing to adjust automatically
         highcharter::hc_chart(
-          marginTop = 170
+          reflow = TRUE,
+          spacingTop = 15
         ) %>%
 
         # X-axis
@@ -1118,8 +1208,8 @@ mod_key_findings_server <- function(id){
         hc$dependencies
       )
 
-      # Return chart
-      hc
+      # Return responsive chart
+      responsive_key_findings(hc)
 
     })
 
@@ -1182,7 +1272,8 @@ mod_key_findings_server <- function(id){
             chart$dependencies
           )
           chart
-        })()
+        })() %>%
+        responsive_key_findings()
 
     })  # Closes output$finding_four
 

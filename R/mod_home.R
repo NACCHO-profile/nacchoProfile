@@ -16,11 +16,52 @@ mod_home_ui <- function(id){
       div(
         class = "home-content",
         openMenu(),
-        p("Welcome to the", style = "font-size: 4vh; font-weight: 400 !important; margin-bottom: 1vh;"),
-        h1(HTML("NACCHO Profile <br> Study Dashboard"), style = "font-size: 7vh;
-    text-transform: none !important;
-    line-height: 7.5vh;
-    margin-bottom: 3vh;"),
+
+        # Home page heading and NACCHO logo
+        div(
+          style = "
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+  ",
+
+          # Left side: Welcome text and dashboard title
+          div(
+            p(
+              "Welcome to the",
+              style = "
+        font-size: 4vh;
+        font-weight: 400 !important;
+        margin-bottom: 1vh;
+      "
+            ),
+            h1(
+              HTML("NACCHO Profile <br> Study Dashboard"),
+              style = "
+        font-size: 7vh;
+        text-transform: none !important;
+        line-height: 7.5vh;
+        margin-bottom: 3vh;
+      "
+            )
+          ),
+
+          # Right side: Profile logo
+          tags$img(
+            src = "www/logo_long_profile.png",
+            alt = "Profile logo",
+            style = "
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 4vh;
+      margin-left: auto;
+    "
+          )
+        ),
         # br(),
         # br(),
         # br(),

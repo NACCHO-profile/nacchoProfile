@@ -225,9 +225,8 @@ mod_topic_areas_server <- function(id){
       selected_filter <- input$filter
 
       # Restrict filter to "All LHDs" for specific topics and views
-      if ((input$topic %in% c("tech_use",
-                             "medical", "dental", "behavioral")) &
-          input$view %in% c("Bar Graph")) {
+      if (input$topic == "tech_use" &
+          input$view == "Bar Graph") {
         updateSelectInput(session, "filter",
                           choices = landscape_filters[1],
                           selected = landscape_filters[1])

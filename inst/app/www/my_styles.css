@@ -1304,65 +1304,61 @@ b, strong {
     width: auto;
 }
 
-.highcharts-legend {
+.highcharts-legend:not(.key-findings-cards *) {
     max-height: 3vmin !important;
-     font-size: calc(10px + .167em + .625vmin) !important;
+    font-size: calc(10px + .167em + .625vmin) !important;
     overflow-y: auto !important;
-      }
-
-.highcharts-legend-item text {
-    max-height: 3vmin !important;
-     font-size: calc(10px + .167em + .625vmin) !important;
-    overflow-y: auto !important;
-      }
-
-      .highcharts-legend-item .highcharts-point {
-    max-height: 3vmin !important;
-     font-size: calc(10px + .167em + .625vmin) !important;
-    overflow-y: auto !important;
-      }
-
-
-
-.highcharts-title {
-  font-size: calc(12px + .2em + .75vmin) !important;
-  font-family: "Heebo", sans-serif;
-  font-weight: bold;
-  color: #003366; /* Replace with `naccho.viz::navy` equivalent */
 }
 
-.highcharts-subtitle {
-  font-size: calc(10px + .167em + .625vmin) !important;
-  font-family: "Heebo", sans-serif;
-  font-weight: 400;
-  color: #3E4242; /* Replace with `naccho.viz::grey` equivalent */
+.highcharts-legend-item text:not(.key-findings-cards *) {
+    max-height: 3vmin !important;
+    font-size: calc(10px + .167em + .625vmin) !important;
+    overflow-y: auto !important;
+}
+
+.highcharts-legend-item .highcharts-point:not(.key-findings-cards *) {
+    max-height: 3vmin !important;
+    font-size: calc(10px + .167em + .625vmin) !important;
+    overflow-y: auto !important;
+}
+
+.highcharts-title:not(.key-findings-cards *) {
+    font-size: calc(12px + .2em + .75vmin) !important;
+    font-family: "Heebo", sans-serif;
+    font-weight: bold;
+    color: #003366;
+}
+
+.highcharts-subtitle:not(.key-findings-cards *) {
+    font-size: calc(10px + .167em + .625vmin) !important;
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    color: #3E4242;
 }
 
 .highcharts-caption {
-  font-size: calc(7.2px + .12em + .45vmin) !important;
-  font-family: "Heebo", sans-serif;
-  color: #3E4242;
+    font-size: calc(7.2px + .12em + .45vmin) !important;
+    font-family: "Heebo", sans-serif;
+    color: #3E4242;
 }
 
-
-.highcharts-data-labels text {
-  font-size: calc(8px + .133em + .5vmin) !important;
-  font-family: "Heebo", sans-serif;
-  font-weight: normal;
-  color: #3E4242;
+.highcharts-data-labels text:not(.key-findings-cards *) {
+    font-size: calc(8px + .133em + .5vmin) !important;
+    font-family: "Heebo", sans-serif;
+    font-weight: normal;
+    color: #3E4242;
 }
 
-.highcharts-axis-labels text {
-  font-size: calc(8px + .133em + .5vmin) !important;
-  font-family: "Heebo", sans-serif;
-  font-weight: normal;
-  color: #3E4242;
+.highcharts-axis-labels text:not(.key-findings-cards *) {
+    font-size: calc(8px + .133em + .5vmin) !important;
+    font-family: "Heebo", sans-serif;
+    font-weight: normal;
+    color: #3E4242;
 }
-.highcharts-container {
-  /* min-width: 30vw!important; Minimum width of the chart
-  min-height: 50vh!important;  Minimum height of the chart */
-  width: 100%; /* Ensure full width */
-  height: calc(100% - 2em); /* Adjust dynamically */
+
+.highcharts-container:not(.key-findings-cards *) {
+    width: 100%;
+    height: calc(100% - 2em);
 }
 
 
@@ -1478,5 +1474,80 @@ b, strong {
     width: 5%;
    }
 
+/* ------------------------------------------------ Responsive Key Findings */
 
+/* Responsive carousel container */
+.key-findings-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-left: clamp(15px, 3vw, 60px);
+    padding-right: clamp(15px, 3vw, 60px);
+}
+
+/* Responsive chart cards */
+.key-findings-content .key-findings-cards {
+    width: 100%;
+    min-width: 0;
+    height: clamp(550px, 80vh, 1000px) !important;
+    padding-left: clamp(10px, 2vw, 40px);
+    padding-right: clamp(10px, 2vw, 40px);
+    box-sizing: border-box;
+}
+
+/* Allow chart containers to resize */
+.key-findings-cards .card-body,
+.key-findings-cards .html-fill-container,
+.key-findings-cards .html-widget {
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Tablet screens */
+@media (max-width: 992px) {
+
+    .key-findings-content {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .key-findings-content .key-findings-cards {
+        padding-left: 15px;
+        padding-right: 15px;
+        height: 750px !important;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 576px) {
+
+    .key-findings-head {
+        padding-left: 30px;
+        padding-right: 15px;
+    }
+
+    .key-findings-content {
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-bottom: 30px;
+    }
+
+    .key-findings-content .key-findings-cards {
+        padding-left: 10px;
+        padding-right: 10px;
+        height: 850px !important;
+    }
+
+    .key-findings-content .carousel-control-prev,
+    .key-findings-content .carousel-control-next {
+        width: 24px;
+        margin: 0 !important;
+    }
+
+    .key-findings-content .carousel-control-prev-icon,
+    .key-findings-content .carousel-control-next-icon {
+        width: 22px !important;
+        height: 22px !important;
+    }
+}
 

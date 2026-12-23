@@ -65,7 +65,7 @@ app_ui <- function(request) {
     waiter::waiterPreloader(
       html = div(
         div(
-          img(src = "www/naccho.gif", width = "70%")
+          img(src = "www/naccho_logo.gif", width = "70%")
         )
       )
     ),

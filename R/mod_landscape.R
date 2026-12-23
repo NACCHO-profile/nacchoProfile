@@ -270,22 +270,38 @@ mod_landscape_server <- function(id){
 
     # update inputs based on selections ---------------------------------------
     observe({
-      if (isTRUE(input$topic %in% c("c2q501", "lboh"))) {
-        shinyWidgets::updateRadioGroupButtons(session, "view",
-                                              choiceNames = list(
-                                                HTML('<i class="fas fa-chart-simple"></i>'),
-                                                HTML('<i class="fas fa-table"></i>')
-                                              ),
-                                              choiceValues = c("Bar Graph", "Table"))
+      if (input$topic == "lboh_authority") {
 
+        shinyWidgets::updateRadioGroupButtons(
+          session, "view",
+          choiceNames = list(
+            HTML('<i class="fas fa-table"></i>')
+          ),
+          choiceValues = c("Table"),
+          selected = "Table"
+        )
+
+      } else if (isTRUE(input$topic %in% c("c2q501", "lboh"))) {
+
+        shinyWidgets::updateRadioGroupButtons(
+          session, "view",
+          choiceNames = list(
+            HTML('<i class="fas fa-chart-simple"></i>'),
+            HTML('<i class="fas fa-table"></i>')
+          ),
+          choiceValues = c("Bar Graph", "Table")
+        )
 
       } else {
-        shinyWidgets::updateRadioGroupButtons(session, "view",
-                                              choiceNames = list(
-                                                HTML('<i class="fas fa-chart-simple"></i>'),
-                                                HTML('<i class="fas fa-chart-line"></i>')
-                                              ),
-                                              choiceValues = c("Bar Graph", "Line Graph"))
+
+        shinyWidgets::updateRadioGroupButtons(
+          session, "view",
+          choiceNames = list(
+            HTML('<i class="fas fa-chart-simple"></i>'),
+            HTML('<i class="fas fa-chart-line"></i>')
+          ),
+          choiceValues = c("Bar Graph", "Line Graph")
+        )
       }
     })
 
@@ -628,8 +644,9 @@ mod_landscape_server <- function(id){
     # Update the bar chart with new data when inputs change
     observe({
 
-      req(input$topic, input$filter)  # Ensure inputs are available
+      req(input$topic, input$filter)
       req(input$view == "Bar Graph")
+      req(input$topic != "lboh_authority")
       # Remove all old series (to prevent overlap)
       proxy_bar %>%
         highcharter::hcpxy_remove_series(id = "filtered_bar_series") %>%

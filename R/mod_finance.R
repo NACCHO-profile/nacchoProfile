@@ -262,6 +262,17 @@ mod_finance_server <- function(id){
                                               choiceValues = c("Tree Map"),
                                               selected = "Tree Map")
 
+      } else if (input$topic == "c10q303") {
+
+        shinyWidgets::updateRadioGroupButtons(
+          session, "view",
+          choiceNames = list(
+            HTML('<i class="fas fa-table"></i>')
+          ),
+          choiceValues = c("Table"),
+          selected = "Table"
+        )
+
       } else if (input$topic %in% c("totexp_percap", "budget_changes")) {
         shinyWidgets::updateRadioGroupButtons(session, "view",
                                               choiceNames = list(
